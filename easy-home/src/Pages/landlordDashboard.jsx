@@ -7,14 +7,14 @@ import PropertyForm from '../components/PropertyForm';
 import LandlordOverview from '../components/Landlord/LandlordOverview';
 import LandlordProfile from '../components/Landlord/LandlordProfile';
 import LandlordProperties from '../components/Landlord/LandlordProperties';
-import LandlordApplications from '../components/Landlord/LandlordApplications';
-import LandlordMessages from '../components/Landlord/LandlordMessages';
 import LandlordTenants from '../components/Landlord/LandlordTenants';
 import LandlordRent from '../components/Landlord/LandlordRent';
-import LandlordMaintenance from '../components/Landlord/LandlordMaintenance';
+
+import './landlordDashboard.css';
+
 
 // Simple in-memory / localStorage-backed landlord dashboard
-const defaultTabs = ['Overview', 'Profile', 'Properties', 'Tenants', 'Rent', 'Maintenance', 'Applications', 'Messages', 'Settings'];
+const defaultTabs = ['Overview', 'Profile', 'Properties', 'Tenants', 'Rent', 'Settings'];
 
 function useLocalStorage(key, initial) {
     const [state, setState] = useState(() => {
@@ -42,15 +42,9 @@ const LandlordDashboard = () => {
     // All properties are stored in localStorage under 'properties'
     const [properties, setProperties] = useLocalStorage('properties', []);
 
-    // Applications: { id, propertyId, applicantName, email, phone, status, documents: [{name, data}] }
-    const [applications, setApplications] = useLocalStorage('applications', []);
-
-    // Messages: { id, participants: [userId, otherId], messages: [{from, text, at}] }
-    const [messages, setMessages] = useLocalStorage('messages', []);
 
     // Tenants, maintenance requests, payments
     const [tenants, setTenants] = useLocalStorage('tenants', []);
-    const [maintenance, setMaintenance] = useLocalStorage('maintenance', []);
     const [payments, setPayments] = useLocalStorage('payments', []);
 
     // Profile and bank info stored in user object; we keep a local editable copy
@@ -116,65 +110,31 @@ const LandlordDashboard = () => {
     function removeProperty(id) {
         if (!window.confirm('Remove property?')) return;
         setProperties(prev => prev.filter(p => p.id !== id));
-        // remove related applications
-        setApplications(prev => prev.filter(a => a.propertyId !== id));
-        toast.success('Property removed');
+    
     }
-
-    // Applications
-    function approveApplication(id) {
-        setApplications(prev => prev.map(a => a.id === id ? { ...a, status: 'Approved' } : a));
-        toast.success('Application approved');
-    }
-    function rejectApplication(id) {
-        setApplications(prev => prev.map(a => a.id === id ? { ...a, status: 'Rejected' } : a));
-        toast.info('Application rejected');
-    }
-
-    // Messages
-    function sendMessage(threadId, text) {
-        if (!text) return toast.error('Message cannot be empty');
-        setMessages(prev => prev.map(t => t.id === threadId ? { ...t, messages: [...t.messages, { from: user?.id || 'me', text, at: Date.now() }] } : t));
-        toast.success('Message sent');
-    }
-
     // Quick stats
     const myProperties = properties.filter(p => (p.ownerId || 'me') === (user?.id || 'me'));
-    const myApplications = applications.filter(a => myProperties.find(p => p.id === a.propertyId));
     const totalProperties = myProperties.length;
-    const totalApplications = myApplications.length;
-    const approved = myApplications.filter(a => a.status === 'Approved').length;
 
     // Additional stats
     const activeTenants = tenants.filter(t => t.status === 'Active' && (t.landlordId || 'me') === (user?.id || 'me')).length;
-    const pendingMaintenance = maintenance.filter(m => m.status !== 'Resolved' && (m.landlordId || 'me') === (user?.id || 'me')).length;
+
     const totalMonthlyEarnings = payments.filter(p => p.month === new Date().getMonth() + 1 && (p.landlordId || 'me') === (user?.id || 'me')).reduce((s,p)=>s + (Number(p.amount)||0),0);
 
     return (
         <div style={{ display: 'flex', minHeight: '80vh' }}>
-            <aside style={{ width: 250, padding: 20, borderRight: '1px solid #e5e7eb', backgroundColor: '#163169' }}>
-                <h3 style={{ marginTop: 0 , fontSize: 35, fontStyle: 'revert-layer', fontFamily: 'cursive', color: '#FFD700'}}>Landlord</h3>
-                <p style={{ marginTop: 0, fontSize: 25 }}>{user?.name || 'You'}</p>
+            <aside className='dashboard-aside' >
                 <nav style={{ marginTop: 12 }}>
                     {defaultTabs.map(t => (
                         <div key={t} style={{ marginBottom: 10 }}>
-                            <button className="btn" style={{ width: '100%'  }} onClick={() => setTab(t)}>{t}</button>
+                            <p className="btn-aside" onClick={() => setTab(t)}>{t}</p>
                         </div>
                     ))}
                 </nav>
-
-                <div style={{ marginTop: 20 }}>
-                    <button className="btn" onClick={openAddProperty}>+ Add property</button>
-                </div>
-
-                <div style={{ marginTop: 12 }}>
-                    <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                        <input type="checkbox" checked={theme === 'dark'} onChange={e => setTheme(e.target.checked ? 'dark' : 'light')} /> Dark mode
-                    </label>
-                </div>
-
-                <div style={{ marginTop: 20 }}>
-                    <button className="btn" onClick={handleLogout}>Logout</button>
+                
+                <div style={{ marginTop: 120}}>
+                    <p style={{ marginTop: 0, fontSize: 15, color: 'grey', fontFamily: 'bold'}}> Signed in as <br /> {user?.name || 'You'}</p>
+                    <button className="btn-logout" onClick={handleLogout}>Logout</button>
                 </div>
             </aside>
 
@@ -182,7 +142,7 @@ const LandlordDashboard = () => {
                 <h2>{tab}</h2>
 
                 {tab === 'Overview' && (
-                    <LandlordOverview totalProperties={totalProperties} totalApplications={totalApplications} approved={approved} recentProperties={myProperties} extra={{ activeTenants, pendingMaintenance, totalMonthlyEarnings }} />
+                    <LandlordOverview totalProperties={totalProperties}  recentProperties={myProperties} extra={{ activeTenants,totalMonthlyEarnings }} />
                 )}
 
                 {tab === 'Profile' && (
@@ -197,10 +157,6 @@ const LandlordDashboard = () => {
                     <LandlordRent payments={payments} onExport={(data)=>{ /* placeholder: implement CSV export */ alert('Export not implemented in MVP'); }} />
                 )}
 
-                {tab === 'Maintenance' && (
-                    <LandlordMaintenance requests={maintenance} onUpdateStatus={(id,status)=>{ setMaintenance(prev=> prev.map(r => r.id===id ? {...r, status} : r)); toast.success('Request updated'); }} />
-                )}
-
                 {tab === 'Properties' && (
                     <LandlordProperties myProperties={myProperties} openEditProperty={openEditProperty} removeProperty={removeProperty} openAddProperty={openAddProperty} editing={editing} />
                 )}
@@ -210,13 +166,6 @@ const LandlordDashboard = () => {
                     <PropertyForm initial={modalInitial || {}} onCancel={() => { setModalOpen(false); setModalInitial(null); setEditing(null); }} onSave={handleSaveProperty} />
                 </Modal>
 
-                {tab === 'Applications' && (
-                    <LandlordApplications myApplications={myApplications} properties={properties} approveApplication={approveApplication} rejectApplication={rejectApplication} />
-                )}
-
-                {tab === 'Messages' && (
-                    <LandlordMessages messages={messages} user={user} sendMessage={sendMessage} />
-                )}
 
                 {tab === 'Settings' && (
                     <section>

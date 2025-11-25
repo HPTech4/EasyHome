@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import './propertyform.css';
 
 // PropertyForm: used by landlord dashboard to add/edit property
 // IMPORTANT: This frontend-only form stores image filenames as placeholders.
 // TODO (backend): replace file placeholders with real upload endpoint; send files and receive URLs.
+
 export default function PropertyForm({ initial = {}, onCancel, onSave }) {
   const [form, setForm] = useState({ title: '', description: '', price: '', location: '', amenities: '', images: [], ...initial });
 

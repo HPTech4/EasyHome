@@ -1,0 +1,43 @@
+:root {
+    --bg: #F9FAFB;
+    --card: #ffffff;
+    --primary: #1E3A8A;
+    --primary-dark: #163169;
+    --muted: #6b7280;
+    --accent: #FFD700;
+    --radius: 12px;
+    --max-width: 1500px;
+}
+.dashboard-aside {
+    width: 260px;
+    padding: 20px;
+    border-right: 1px solid rgba(2, 6, 23, 0.04);
+}
+
+.dashboard-main {
+    flex: 1;
+    padding: 22px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.action-btn {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Responsive tweaks */
+@media (max-width: 880px) {
+    .dashboard-aside {
+        display: none;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+}

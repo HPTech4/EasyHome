@@ -1,14 +1,15 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import FeaturesListing from '../components/featuredListing';
-import IMG from '../Assets/house.png';
+import IMG from '../Assets/house2.jpg';
+
 
 const Listing = () => {
     const location = useLocation();
     const params = new URLSearchParams(location.search);
     const query = (params.get('query') || '').toLowerCase();
 
-    const listingData = Array.from({ length: 12 }).map((_, i) => ({
+    const listingData = Array.from({ length: 24 }).map((_, i) => ({
         id: `${i + 1}`,
         title: `House ${i + 1}`,
         price: '₦350,000',

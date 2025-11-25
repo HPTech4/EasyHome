@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import IMG from '../Assets/house.png';
+import IMG from '../Assets/house2.jpg';
 
 const Detail = () => {
     const { id } = useParams();

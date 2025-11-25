@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 
 const TenantRent = ({ rentedProperty, payments = [], onPay }) => {
-  const rentAmount = rentedProperty?.rent || rentedProperty?.price || 0;
+  const rentAmount = rentedProperty?.rent || rentedProperty?.price || 12000;
   const [month, setMonth] = useState(() => new Date().toISOString().slice(0,7)); // YYYY-MM
   const [filterMonth, setFilterMonth] = useState('');
 
@@ -23,7 +23,7 @@ const TenantRent = ({ rentedProperty, payments = [], onPay }) => {
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <div>
             <div style={{ fontSize: 12 }}>Monthly rent</div>
-            <div style={{ fontSize: 20 }}>${rentAmount}</div>
+            <div style={{ fontSize: 20 }}>₦{rentAmount}</div>
           </div>
           <div>
             <label className="form-label">Select month</label>
@@ -44,16 +44,17 @@ const TenantRent = ({ rentedProperty, payments = [], onPay }) => {
 
       {filtered.length === 0 && <p>No transactions</p>}
       {filtered.map(tx => (
-        <div key={tx.id} className="card" style={{ padding: 8, marginBottom: 8 }}>
+        <div key={tx.id} className="card" style={{ padding: 8, marginBottom: 8, maxWidth: 650 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <div>
-              <strong>${tx.amount}</strong>
-              <div style={{ fontSize: 12 }}>{tx.month || new Date(tx.date).toLocaleDateString()}</div>
+              <strong>₦{tx.amount}</strong>
+              <div style={{ fontSize: 12 }}>{ new Date(tx.date).toLocaleDateString()}</div>
             </div>
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontSize: 12 }}>{tx.status}</div>
-              <div style={{ fontSize: 12 }}>{new Date(tx.date).toLocaleString()}</div>
+              <div style={{ fontSize: 12 }}>{new Date(tx.date).toLocaleTimeString()}</div>
             </div>
+      
           </div>
         </div>
       ))}

@@ -1,0 +1,61 @@
+:root {
+    --bg: #F9FAFB;
+    --card: #ffffff;
+    --primary: #1E3A8A;
+    --primary-dark: #163169;
+    --muted: #6b7280;
+    --accent: #FFD700;
+    --radius: 12px;
+    --max-width: 1500px;
+}
+
+.dashboard-aside {
+    width: 25vh; 
+    padding: 20px;
+    border-right: 1px solid #e5e7eb;
+    background-color: var(--bg);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+.btn-aside{
+    display: flex; 
+    padding:8px 14px; 
+    margin: 12px 25px;
+    border-radius:10px; 
+    color: grey; 
+    font-weight: 500; 
+    border:none; 
+    cursor:pointer; 
+    font-size: 17px;
+}
+.btn-aside:hover{
+    color: var(--bg);
+    background-color: var(--primary-dark);
+    width: 5.95vw;
+}
+.btn-aside::after{
+    color: var(--bg);
+    background-color: var(--primary-dark);
+}
+.btn-logout{
+    color: var(--card);
+    background-color: var(--primary);
+    border-radius: 8px;
+    border: none;
+    padding: 8px 10px; 
+    font-weight: bold;  
+    cursor: pointer; 
+    font-size: 15px;
+}
+.btn-logout:hover{
+    background-color: #6b7280;
+}
+
+/* Responsive tweaks */
+@media (max-width: 880px) {
+    .dashboard-aside {
+        display: none;
+    }
+    .form-row {
+        flex-direction: column;
+    }
+}

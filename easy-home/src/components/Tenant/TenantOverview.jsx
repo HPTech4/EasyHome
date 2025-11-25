@@ -8,20 +8,16 @@ const TenantOverview = ({ myApps = [], favorites = [], messages = [], payments =
 
     return (
         <section>
-            <div style={{ display: 'flex', gap: 12 }}>
-                <div className="card" style={{ padding: 12 }}>
+            <div style={{ display: 'flex', gap: 12, padding: '15px', margin: '10px', flexWrap: 'wrap'}}>
+                <div className="card" style={{ padding: 12, minWidth: 180, flex: '1 1 180px', background: 'linear-gradient(25deg, #007bff, #6b7280 )'  }}>
                     <h4>Total Rented</h4>
                     <p style={{ fontSize: 20 }}>{totalRented}</p>
                 </div>
-                <div className="card" style={{ padding: 12 }}>
+                <div className="card" style={{ padding: 12, minWidth: 180, flex: '1 1 180px', background: 'linear-gradient(25deg, #007bff, #6b7280 )'  }}>
                     <h4>Rent due</h4>
                     <p style={{ fontSize: 16 }}>{nextDue || 'No due date recorded'}</p>
                 </div>
-                <div className="card" style={{ padding: 12 }}>
-                    <h4>Maintenance</h4>
-                    <p style={{ fontSize: 14 }}>Open: {openMaintenance} • Resolved: {resolvedMaintenance}</p>
-                </div>
-                <div className="card" style={{ padding: 12 }}>
+                <div className="card" style={{ padding: 12, minWidth: 180, flex: '1 1 180px', background: 'linear-gradient(25deg, #007bff, #6b7280 )' }}>
                     <h4>Notifications</h4>
                     <p style={{ fontSize: 20 }}>{notifications.length}</p>
                 </div>

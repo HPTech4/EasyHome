@@ -66,19 +66,6 @@ return (
 <Testimonials />
 
 
-{/* Newsletter CTA */}
-<section style={{ marginTop: 28, padding: 18, background: '#111827', color: '#fff', borderRadius: 12, display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
-<div>
-<h3 style={{ margin: 0 }}>Stay notified for new listings</h3>
-<p style={{ margin: 0, opacity: 0.9 }}>Subscribe to receive top-matched listings to your inbox.</p>
-</div>
-<form onSubmit={(e) => { e.preventDefault(); alert('Subscribed (demo)'); }} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-<input placeholder="Your email" type="email" required style={{ padding: '10px 12px', borderRadius: 8, border: 'none', minWidth: 220 }} />
-<button className="btn" type="submit">Subscribe</button>
-</form>
-</section>
-
-
 </main>
 </div>
 );
