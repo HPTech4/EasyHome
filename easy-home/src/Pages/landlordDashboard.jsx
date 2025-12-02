@@ -124,6 +124,7 @@ const LandlordDashboard = () => {
     return (
         <div style={{ display: 'flex', minHeight: '80vh' }}>
             <aside className='dashboard-aside' >
+                <h3 style={{ marginTop: 0 }}>Landlord</h3>
                 <nav style={{ marginTop: 12 }}>
                     {defaultTabs.map(t => (
                         <div key={t} style={{ marginBottom: 10 }}>
@@ -154,7 +155,7 @@ const LandlordDashboard = () => {
                 )}
 
                 {tab === 'Rent' && (
-                    <LandlordRent payments={payments} onExport={(data)=>{ /* placeholder: implement CSV export */ alert('Export not implemented in MVP'); }} />
+                    <LandlordRent payments={payments} onExport={(data)=>{ /* placeholder: implement CSV export */ toast.info('Export not implemented in MVP'); }} />
                 )}
 
                 {tab === 'Properties' && (

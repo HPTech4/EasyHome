@@ -7,7 +7,7 @@ const UserSchema = new mongoose.Schema({
   role: { 
     type: String, 
     required: true, 
-    enum: ['landlord', 'agent', 'tenant']               // allowed roles strickly
+    enum: ['landlord', 'tenant']               // allowed roles strickly
   },
   phonenumber: { type: String, required: true },         // matches frontend
   password: { type: String, required: true }            // will be hashed in backend

@@ -100,7 +100,7 @@ a {
 .card { 
     background: var(--bg); 
     border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(2,6,23,0.06); 
+    box-shadow: 0 8px 24px rgba(2,6,23,0.09); 
 }
 .listing-grid { 
     display:grid; 

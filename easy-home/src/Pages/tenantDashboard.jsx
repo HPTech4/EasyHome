@@ -109,7 +109,6 @@ const TenantDashboard = () => {
       {/* Main Content */}
       <main style={{ flex: 1, padding: 20 }}>
         <h2>{tab}</h2>
-
         {tab === 'Overview' && <TenantOverview  favorites={favorites} payments={payments} notifications={notifications} rentedProperty={rentedProperty} onPay={() => setTab('Rent')} onView={() => setTab('My Property')} />}
         {tab === 'My Property' && <TenantProperty rentedProperty={rentedProperty} landlord={properties.find(p=>p.id===rentedProperty?.id)?.landlord} payments={payments} onDownloadReceipt={(tx)=>{
           // create simple JSON receipt download
